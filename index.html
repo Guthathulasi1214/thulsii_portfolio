@@ -155,7 +155,7 @@
   .project-card:hover::before { opacity: 1; }
   .project-preview { width: 100%; height: 200px; border-radius: 18px 18px 0 0; overflow: hidden; position: relative; background: linear-gradient(135deg, rgba(79,124,255,0.1), rgba(0,229,176,0.06)); border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
   .project-preview img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
-  .project-preview-overlay { position: absolute; inset: 0; z-index: 2; background: transparent; }
+  .project-preview-overlay { position: absolute; inset: 0; z-index: 2; background: transparent; pointer-events: none; }
   .project-preview-placeholder { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.6rem; opacity: 0.5; }
   .project-preview-icon-large { font-size: 2.5rem; }
   .project-preview-label { font-size: 0.75rem; color: var(--muted); }
@@ -441,7 +441,7 @@
         <p>Currently sharpening my DSA skills on LeetCode & GFG, contributing to open-source, and always exploring new technologies to stay ahead.</p>
 
         <div class="hobbies-section">
-          <div class="hobbies-title">✨ Hobbies & Interests</div>
+          <div class="hobbies-title">✨ Beyond the Code</div>
           <div class="hobbies-grid">
             <div class="hobby-pill"><span class="hicon">🌿</span> Nature Walks</div>
             <div class="hobby-pill"><span class="hicon">🎵</span> Listening to Music</div>
@@ -550,7 +550,7 @@
 
       <!-- ServiceGo -->
       <div class="project-card reveal">
-        <div class="project-preview">
+        <div class="project-preview" onclick="openMediaModal('servicego')" style="cursor:pointer">
           <img src="images/servicego-home.png" alt="ServiceGo" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
           <div class="project-preview-placeholder" style="display:none">
             <div class="project-preview-icon-large">🛠️</div>
@@ -574,7 +574,7 @@
 
       <!-- SINI -->
       <div class="project-card reveal">
-        <div class="project-preview">
+        <div class="project-preview" onclick="openMediaModal('sini')" style="cursor:pointer">
           <img src="images/sini-home.png" alt="SINI" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
           <div class="project-preview-placeholder" style="display:none">
             <div class="project-preview-icon-large">🛍️</div>
@@ -598,7 +598,7 @@
 
       <!-- WellConnect -->
       <div class="project-card reveal">
-        <div class="project-preview">
+        <div class="project-preview" onclick="openMediaModal('wellconnect')" style="cursor:pointer">
           <img src="images/wellconnect-home.png" alt="WellConnect" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
           <div class="project-preview-placeholder" style="display:none">
             <div class="project-preview-icon-large">💚</div>
@@ -623,8 +623,8 @@
 
       <!-- AI Voice Assistant -->
       <div class="project-card reveal">
-        <div class="project-preview">
-          <img src="images/aivoice-home.png" alt="AI Voice Assistant" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
+        <div class="project-preview" onclick="openMediaModal('aivoice')" style="cursor:pointer">
+          <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="AI Voice Assistant" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
           <div class="project-preview-placeholder" style="display:none">
             <div class="project-preview-icon-large">🤖</div>
             <div class="project-preview-label">AI Voice Assistant</div>
@@ -1085,7 +1085,11 @@
     cert6: { title: 'The Bits and Bytes of Computer Networking', org: 'Google / Coursera · September 2024', img: 'images/bits and bytes of cn.png' },
     cert7: { title: 'Programming in C', org: 'neocolab', img: 'images/clang.png' },
     growmeorganic: { title: 'Open-Source Contributor', org: 'GrowMeOrganic · Aug – Dec 2024', img: 'images/growmeorganic-home.png' },
-    annam: { title: 'Extracurricular — Annam Seva Foundation', org: 'Khammam · July 2024', img: 'images/annam.jpg' }
+    annam: { title: 'Extracurricular — Annam Seva Foundation', org: 'Khammam · July 2024', img: 'images/annam.jpg' },
+    servicego: { title: 'ServiceGo Marketplace', org: 'Full Stack MERN Project', img: 'images/servicego-home.png' },
+    sini: { title: 'SINI E-Commerce', org: 'WooCommerce & Wix Freelance Project', img: 'images/sini-home.png' },
+    wellconnect: { title: 'WellConnect wellness Portal', org: 'Node.js & MongoDB Project', img: 'images/wellconnect-home.png' },
+    aivoice: { title: 'AI Voice Assistant', org: 'MERN Stack Smart Assistant', img: 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7' }
   };
 
   function openMediaModal(id) {
