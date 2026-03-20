@@ -696,7 +696,7 @@
     <div class="cert-grid">
 
       <!-- Cert 1 -->
-      <div class="cert-card reveal" onclick="openCertModal('cert1')">
+      <div class="cert-card reveal" onclick="openMediaModal('cert1')">
         <div class="cert-preview">
           <img src="images/cert-network-fundamentals.png" alt="P2P Protocols" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
           <div class="cert-preview-placeholder" style="display:none">
@@ -716,7 +716,7 @@
       </div>
 
       <!-- Cert 2 -->
-      <div class="cert-card reveal" onclick="openCertModal('cert2')">
+      <div class="cert-card reveal" onclick="openMediaModal('cert2')">
         <div class="cert-preview">
           <img src="images/cert-p2p-protocols.png" alt="P2P Protocols" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
           <div class="cert-preview-placeholder" style="display:none">
@@ -736,7 +736,7 @@
       </div>
 
       <!-- Cert 3 -->
-      <div class="cert-card reveal" onclick="openCertModal('cert3')">
+      <div class="cert-card reveal" onclick="openMediaModal('cert3')">
         <div class="cert-preview">
           <img src="images/cert-packet-switching.png" alt="Packet Switching" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
           <div class="cert-preview-placeholder" style="display:none">
@@ -756,7 +756,7 @@
       </div>
 
       <!-- Cert 4 — Oracle Data Science -->
-      <div class="cert-card reveal" onclick="openCertModal('cert4')">
+      <div class="cert-card reveal" onclick="openMediaModal('cert4')">
         <div class="cert-preview">
           <img src="images/cert-oracle-datascience.png" alt="Oracle Data Science" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
           <div class="cert-preview-placeholder" style="display:none">
@@ -776,7 +776,7 @@
       </div>
 
       <!-- Cert 5 — IBM Hardware & OS -->
-      <div class="cert-card reveal" onclick="openCertModal('cert5')">
+      <div class="cert-card reveal" onclick="openMediaModal('cert5')">
         <div class="cert-preview">
           <img src="images/intro to hardware and os.png" alt="">
           <div class="cert-view-badge">👁 View Cert</div>
@@ -792,7 +792,7 @@
       </div>
 
       <!-- Cert 6 — Google Networking -->
-       <div class="cert-card reveal" onclick="openCertModal('cert6')">
+       <div class="cert-card reveal" onclick="openMediaModal('cert6')">
         <div class="cert-preview">
           <img src="images/bits and bytes of cn.png" alt="Google Networking" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"> 
           <div class="cert-preview-placeholder" style="display:none">
@@ -810,7 +810,7 @@
         </div>
       </div>
 
-      <div class="cert-card reveal" onclick="openCertModal('cert7')">
+      <div class="cert-card reveal" onclick="openMediaModal('cert7')">
         <div class="cert-preview">
           <img src="images/clang.png" alt="C Language" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
           <div class="cert-preview-placeholder" style="display:none"><div class="cert-preview-icon">💻</div></div>
@@ -850,7 +850,7 @@
       </div>
 
       <!-- Open-Source Contributor — with GrowMeOrganic homepage preview -->
-      <div class="ach-card green reveal">
+      <div class="ach-card green reveal" onclick="openMediaModal('growmeorganic')">
         <div class="ach-preview">
           <img src="images/growmeorganic-home.png" alt="GrowMeOrganic homepage" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
           <div class="ach-preview-placeholder" style="display:none">
@@ -876,7 +876,7 @@
       </div>
 
       <!-- Annam Seva Foundation — Extracurricular -->
-      <div class="ach-card red reveal">
+      <div class="ach-card red reveal" onclick="openMediaModal('annam')">
         <div class="ach-preview">
           <img src="images/annam.jpg" alt="">
         </div>
@@ -990,15 +990,18 @@
   </div>
 </footer>
 
-<!-- CERT MODAL -->
-<div class="modal-overlay" id="certModal" onclick="closeCertModalOutside(event)">
+<!-- MEDIA MODAL (Lightbox for Certs & Achievements) -->
+<div class="modal-overlay" id="mediaModal" onclick="closeMediaModalOutside(event)">
   <div class="modal-box">
-    <div class="modal-close" onclick="closeCertModal()">✕</div>
-    <img class="modal-img" id="modalImg" src="" alt="Certificate"/>
+    <div class="modal-close" onclick="closeMediaModal()">✕</div>
+    <img class="modal-img" id="modalImg" src="" alt="View Media"/>
+    <div id="modalImgPlaceholder" style="display:none; flex-direction:column; align-items:center; justify-content:center; padding:3rem; background:var(--surface2); border-radius:12px; color:var(--muted);">
+      <div style="font-size:3rem; margin-bottom:1rem;">🖼️</div>
+      <div>Image not available</div>
+    </div>
 
     <div class="modal-title" id="modalTitle"></div>
     <div class="modal-sub" id="modalSub"></div>
-
   </div>
 </div>
 
@@ -1072,61 +1075,35 @@
   function closeCvModal() { document.getElementById('cvModal').classList.remove('open'); }
   function closeCvModalOutside(e) { if(e.target===document.getElementById('cvModal')) closeCvModal(); }
 
-  // CERT DATA
-  
-  // CERT DATA - Corrected to match your folder filenames
-  const certData = {
-    cert1: { 
-      title: 'Fundamentals of Network and Communication', 
-      org: 'Coursera · October 2024', 
-      img: 'images/cert-network-fundamentals.png' 
-    },
-    cert2: { 
-      title: 'Peer-to-Peer Protocols and Local Area Networks', 
-      org: 'Coursera · September 2024', 
-      img: 'images/cert-p2p-protocols.png' 
-    },
-    cert3: { 
-      title: 'Packet Switching Networks and Algorithms', 
-      org: 'Coursera · November 2023', 
-      img: 'images/cert-packet-switching.png' 
-    },
-    cert4: { 
-      title: 'Data Science Professional', 
-      org: 'Oracle · July – August 2025', 
-      img: 'images/cert-oracle-datascience.png' 
-    },
-    cert5: { 
-      title: 'Introduction to Hardware and Operating Systems', 
-      org: 'IBM / Coursera · September 2024', 
-      img: 'images/intro to hardware and os.png' 
-    },
-    cert6: { 
-      title: 'The Bits and Bytes of Computer Networking', 
-      org: 'Google / Coursera · September 2024', 
-      img: 'images/bits and bytes of cn.png' 
-    },
-    cert7: { title: 'Programming in C', org: 'neocolab', img: 'images/clang.png' } // Added C-Language
+  // MEDIA MODAL DATA (Certs + Achievements)
+  const mediaData = {
+    cert1: { title: 'Fundamentals of Network and Communication', org: 'Coursera · October 2024', img: 'images/cert-network-fundamentals.png' },
+    cert2: { title: 'Peer-to-Peer Protocols and Local Area Networks', org: 'Coursera · September 2024', img: 'images/cert-p2p-protocols.png' },
+    cert3: { title: 'Packet Switching Networks and Algorithms', org: 'Coursera · November 2023', img: 'images/cert-packet-switching.png' },
+    cert4: { title: 'Data Science Professional', org: 'Oracle · July – August 2025', img: 'images/cert-oracle-datascience.png' },
+    cert5: { title: 'Introduction to Hardware and Operating Systems', org: 'IBM / Coursera · September 2024', img: 'images/intro to hardware and os.png' },
+    cert6: { title: 'The Bits and Bytes of Computer Networking', org: 'Google / Coursera · September 2024', img: 'images/bits and bytes of cn.png' },
+    cert7: { title: 'Programming in C', org: 'neocolab', img: 'images/clang.png' },
+    growmeorganic: { title: 'Open-Source Contributor', org: 'GrowMeOrganic · Aug – Dec 2024', img: 'images/growmeorganic-home.png' },
+    annam: { title: 'Extracurricular — Annam Seva Foundation', org: 'Khammam · July 2024', img: 'images/annam.jpg' }
   };
-  const certImages = {};
-  let activeCert = null;
 
-  function openCertModal(certId) {
-    activeCert = certId;
-    const data = certData[certId];
+  function openMediaModal(id) {
+    const data = mediaData[id];
+    if (!data) return;
     document.getElementById('modalTitle').textContent = data.title;
     document.getElementById('modalSub').textContent = data.org;
     const img = document.getElementById('modalImg');
     const placeholder = document.getElementById('modalImgPlaceholder');
-    // Use file path directly; fallback to placeholder if not found
-    img.src = certImages[certId] || data.img;
+    
+    img.src = data.img;
     img.style.display = 'block';
     placeholder.style.display = 'none';
     img.onerror = () => { img.style.display='none'; placeholder.style.display='flex'; };
-    document.getElementById('certModal').classList.add('open');
+    document.getElementById('mediaModal').classList.add('open');
   }
-  function closeCertModal() { document.getElementById('certModal').classList.remove('open'); activeCert = null; }
-  function closeCertModalOutside(e) { if(e.target===document.getElementById('certModal')) closeCertModal(); }
+  function closeMediaModal() { document.getElementById('mediaModal').classList.remove('open'); }
+  function closeMediaModalOutside(e) { if(e.target===document.getElementById('mediaModal')) closeMediaModal(); }
  
 function downloadCV(e) {
     if(e) e.preventDefault();
@@ -1169,14 +1146,6 @@ function downloadCV(e) {
     status.textContent = 'Your mail app will open. Or email directly: thulasichowdary14@gmail.com';
     setTimeout(() => { btn.innerHTML='Send Message →'; btn.style.background=''; btn.style.color=''; }, 4000);
   }
-
-  // SMOOTH NAV
-  document.querySelectorAll('a[href^="#"]').forEach(a => {
-    a.addEventListener('click', e => {
-      const t = document.querySelector(a.getAttribute('href'));
-      if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth' }); }
-    });
-  });
 </script>
 </body>
 </html>
