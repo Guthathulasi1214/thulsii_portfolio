@@ -7,6 +7,8 @@
 <title>Gutha Thulasi — Full Stack Developer</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
+
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
 <style>
   :root {
@@ -139,6 +141,8 @@
   .tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
   .tag { padding: 0.35rem 0.85rem; background: rgba(79,124,255,0.08); border: 1px solid rgba(79,124,255,0.15); border-radius: 100px; font-size: 0.8rem; color: var(--accent); font-weight: 500; transition: all 0.2s; }
   .tag:hover { background: rgba(79,124,255,0.18); transform: translateY(-1px); }
+  .tag i { margin-right: 0.4rem; vertical-align: middle; font-size: 1.1em; }
+
   .tag.green { background: rgba(0,229,176,0.08); border-color: rgba(0,229,176,0.15); color: var(--accent2); }
   .tag.green:hover { background: rgba(0,229,176,0.18); }
   .tag.red { background: rgba(255,107,107,0.08); border-color: rgba(255,107,107,0.15); color: var(--accent3); }
@@ -347,7 +351,7 @@
     <li><a href="#projects">Projects</a></li>
     <li><a href="#experience">Experience</a></li>
     <li><a href="#certificates">Certs</a></li>
-    <li><a href="#achievements">Achievements</a></li>
+    <li><a href="#participation">Participation</a></li>
     <li><a href="#contact">Contact</a></li>
   </ul>
   <div class="nav-right">
@@ -491,32 +495,32 @@
       <div class="skill-group reveal">
         <div class="skill-group-title">🧑‍💻 Languages</div>
         <div class="tags">
-          <span class="tag">Python</span>
-          <span class="tag">JavaScript</span>
-          <span class="tag">C</span>
-          <span class="tag">C++</span>
-          <span class="tag">HTML</span>
-          <span class="tag">CSS</span>
+          <span class="tag"><i class="devicon-python-plain colored"></i> Python</span>
+          <span class="tag"><i class="devicon-javascript-plain colored"></i> JavaScript</span>
+          <span class="tag"><i class="devicon-c-plain colored"></i> C</span>
+          <span class="tag"><i class="devicon-cplusplus-plain colored"></i> C++</span>
+          <span class="tag"><i class="devicon-html5-plain colored"></i> HTML</span>
+          <span class="tag"><i class="devicon-css3-plain colored"></i> CSS</span>
         </div>
       </div>
       <div class="skill-group reveal">
         <div class="skill-group-title">⚙️ Frameworks & Libraries</div>
         <div class="tags">
-          <span class="tag green">React.js</span>
-          <span class="tag green">Node.js</span>
-          <span class="tag green">Express.js</span>
-          <span class="tag green">Bootstrap</span>
-          <span class="tag green">Django (Basic)</span>
+          <span class="tag green"><i class="devicon-react-original colored"></i> React.js</span>
+          <span class="tag green"><i class="devicon-nodejs-plain colored"></i> Node.js</span>
+          <span class="tag green"><i class="devicon-express-original"></i> Express.js</span>
+          <span class="tag green"><i class="devicon-bootstrap-plain colored"></i> Bootstrap</span>
+          <span class="tag green"><i class="devicon-django-plain"></i> Django (Basic)</span>
         </div>
       </div>
       <div class="skill-group reveal">
         <div class="skill-group-title">🛠️ Tools & Platforms</div>
         <div class="tags">
-          <span class="tag yellow">MySQL</span>
-          <span class="tag yellow">MongoDB</span>
-          <span class="tag yellow">Git</span>
-          <span class="tag yellow">GitHub</span>
-          <span class="tag yellow">Docker (Basic)</span>
+          <span class="tag yellow"><i class="devicon-mysql-plain colored"></i> MySQL</span>
+          <span class="tag yellow"><i class="devicon-mongodb-plain colored"></i> MongoDB</span>
+          <span class="tag yellow"><i class="devicon-git-plain colored"></i> Git</span>
+          <span class="tag yellow"><i class="devicon-github-original"></i> GitHub</span>
+          <span class="tag yellow"><i class="devicon-docker-plain colored"></i> Docker (Basic)</span>
           <span class="tag yellow">CI/CD</span>
           <span class="tag yellow">MS Excel</span>
         </div>
@@ -824,13 +828,14 @@
   
 </section>
 
-<!-- ACHIEVEMENTS -->
-<section id="achievements">
+<!-- PARTICIPATION & ACTIVITIES -->
+<section id="participation">
   <div class="container">
     <div class="section-header reveal">
-      <div class="section-label">Achievements & Activities</div>
-      <h2 class="section-title">Achievements & Activities</h2>
+      <div class="section-label">Participation & Activities</div>
+      <h2 class="section-title">Participation & Activities</h2>
     </div>
+
     <div class="achievements-grid">
 
       <!-- Coding Enthusiast -->
@@ -875,18 +880,51 @@
         </div>
       </div>
 
-      <!-- Annam Seva Foundation — Extracurricular -->
-      <div class="ach-card red reveal" onclick="openMediaModal('annam')">
+      <!-- Hackathon Participant -->
+      <div class="ach-card red reveal" onclick="openMediaModal('hackathon')">
         <div class="ach-preview">
-          <img src="images/annam.jpg" alt="">
+          <img src="images/hack.png" alt="Hackathon Participation" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
+          <div class="ach-preview-placeholder" style="display:none">
+            <div style="font-size:2.2rem">🏆</div>
+            <div style="font-size:0.72rem;color:var(--muted)">Hackathon Participation</div>
+          </div>
+        </div>
+        <div class="ach-body">
+          <div class="ach-icon">🏆</div>
+          <div class="ach-title">Hackathon Participant</div>
+          <div class="ach-desc">Collaborated with a team to design and develop a technical solution during a high-energy hackathon. Focused on rapid prototyping, problem-solving, and efficient teamwork under pressure.</div>
+          <div class="ach-links">
+            <span class="ach-link"><i class="fas fa-users"></i> Team Project</span>
+            <span class="ach-link"><i class="fas fa-code"></i> Rapid Prototyping</span>
+          </div>
+          <div style="font-size:0.8rem;color:var(--muted);margin-top:0.6rem">Competitive Event · Technical Participation</div>
+        </div>
+      </div>
+
+      <!-- Social Welfare — Welfare of Orphans -->
+      <div class="ach-card blue reveal" onclick="openMediaModal('orphans')">
+        <div class="ach-preview">
+          <img src="images/annam.jpg" alt="Welfare of Orphans" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
+          <div class="ach-preview-placeholder" style="display:none">
+
+            <div style="font-size:2.2rem">🤝</div>
+            <div style="font-size:0.72rem;color:var(--muted)">Welfare of Orphans</div>
+          </div>
         </div>
         <div class="ach-body">
           <div class="ach-icon">🤝</div>
-          <div class="ach-title">Extracurricular — Annam Seva Foundation</div>
-          <div class="ach-desc">Completed training in the field of welfare of society under Dr. Annam Seva Foundation, Khammam. Recognized as diligent, hardworking, and inquisitive with good communication skills.</div>
-          <div style="font-size:0.8rem;color:var(--muted);margin-top:0.6rem">July 4 – July 31, 2024 · Lovely Professional University, Jalandhar</div>
+          <div class="ach-title">Social Welfare — Welfare of Orphans</div>
+          <div class="ach-desc">Dedicated time to supporting the welfare of orphans, focusing on providing essential resources, emotional support, and educational guidance. Committed to making a positive social impact and giving back to the community.</div>
+          <div class="ach-links">
+            <span class="ach-link"><i class="fas fa-heart"></i> Community Support</span>
+          </div>
+          <div style="font-size:0.8rem;color:var(--muted);margin-top:0.6rem">Social Work · Participation</div>
         </div>
       </div>
+
+
+
+
 
       <!-- LeetCode Contests -->
       <div class="ach-card blue reveal">
@@ -1089,8 +1127,12 @@
     servicego: { title: 'ServiceGo Marketplace', org: 'Full Stack MERN Project', img: 'images/servicego-home.png' },
     sini: { title: 'SINI E-Commerce', org: 'WooCommerce & Wix Freelance Project', img: 'images/sini-home.png' },
     wellconnect: { title: 'WellConnect wellness Portal', org: 'Node.js & MongoDB Project', img: 'images/wellconnect-home.png' },
-    aivoice: { title: 'AI Voice Assistant', org: 'MERN Stack Smart Assistant', img: 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7' }
+    aivoice: { title: 'AI Voice Assistant', org: 'MERN Stack Smart Assistant', img: 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7' },
+    hackathon: { title: 'Hackathon Participation', org: 'Competitive Technical Event', img: 'images/hack.png' },
+    orphans: { title: 'Welfare of Orphans Participation', org: 'Social Work', img: 'images/annam.jpg' }
+
   };
+
 
   function openMediaModal(id) {
     const data = mediaData[id];
@@ -1125,30 +1167,79 @@ function downloadCV(e) {
     document.body.removeChild(link);
   }
   // CONTACT SEND
-  function handleSend(btn) {
+  async function handleSend(btn) {
     const name    = document.getElementById('cf-name').value.trim();
     const email   = document.getElementById('cf-email').value.trim();
     const subject = document.getElementById('cf-subject').value.trim();
     const message = document.getElementById('cf-message').value.trim();
     const status  = document.getElementById('form-status');
+
     if (!name || !email || !message) {
       status.style.color = 'var(--accent3)';
       status.textContent = '⚠️ Please fill in Name, Email, and Message.';
       return;
     }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(email)) {
       status.style.color = 'var(--accent3)';
       status.textContent = '⚠️ Please enter a valid email address.';
       return;
     }
-    const body = `Name: ${name}\nEmail: ${email}\n\n${message}`;
-    window.location.href = `mailto:thulasichowdary14@gmail.com?subject=${encodeURIComponent(subject||'Portfolio Contact from '+name)}&body=${encodeURIComponent(body)}`;
-    btn.innerHTML = '📧 Opening Mail App...';
-    btn.style.background = 'var(--accent2)';
-    btn.style.color = '#07080d';
+
+    btn.disabled = true;
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
     status.style.color = 'var(--muted)';
-    status.textContent = 'Your mail app will open. Or email directly: thulasichowdary14@gmail.com';
-    setTimeout(() => { btn.innerHTML='Send Message →'; btn.style.background=''; btn.style.color=''; }, 4000);
+    status.textContent = 'Sending your message...';
+
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, email, subject, message })
+      });
+
+      const result = await response.json();
+
+      if (response.ok && result.success) {
+        status.style.color = 'var(--accent2)';
+        status.textContent = '✅ ' + result.message;
+        btn.innerHTML = '✅ Sent!';
+        btn.style.background = 'var(--accent2)';
+        btn.style.color = '#07080d';
+        
+        // Clear form
+        document.getElementById('cf-name').value = '';
+        document.getElementById('cf-email').value = '';
+        document.getElementById('cf-subject').value = '';
+        document.getElementById('cf-message').value = '';
+        
+        setTimeout(() => {
+          btn.disabled = false;
+          btn.innerHTML = 'Send Message →';
+          btn.style.background = '';
+          btn.style.color = '';
+          status.textContent = '';
+        }, 5000);
+      } else {
+        throw new Error(result.message || 'Server error');
+      }
+    } catch (error) {
+      console.error('Submission error:', error);
+      status.style.color = 'var(--accent3)';
+      status.textContent = '❌ Backend error. Opening mail client...';
+      
+      // Fallback to mailto
+      const mailtoUrl = `mailto:thulasichowdary14@gmail.com?subject=${encodeURIComponent(subject || 'Portfolio Contact from ' + name)}&body=${encodeURIComponent("Name: " + name + "\nEmail: " + email + "\n\n" + message)}`;
+      window.location.href = mailtoUrl;
+      
+      setTimeout(() => {
+        btn.disabled = false;
+        btn.innerHTML = 'Send Message →';
+        btn.style.background = '';
+        btn.style.color = '';
+      }, 3000);
+    }
   }
 </script>
 </body>
