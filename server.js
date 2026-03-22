@@ -63,12 +63,14 @@ app.post('/api/contact', async (req, res) => {
         });
 
     } catch (error) {
-        console.error('❌ Error sending email:', error);
+        console.error('❌ Error sending email:', error.message);
+        console.error('❌ Error full details:', error);
         res.status(500).json({ 
             success: false, 
-            message: 'Server received the message, but email delivery failed. Verify your App Password.' 
+            message: `Server error: ${error.message}. Please verify your App Password and check Render logs.` 
         });
     }
+
 });
 
 // Serve the index.html for all other routes
